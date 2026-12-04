@@ -282,7 +282,7 @@ function qbWhy(item,picked,ctx){try{return window.QBWhy?(QBWhy.reason(item,picke
  <section class="intro"><div class="intro-title"><img class="intro-mascot" src="assets/mascot/digger-idle.webp" alt="Digger, the Holy Moley mascot: a smiling mole in a miner’s helmet" width="96" height="96"><div><p class="eyebrow" id="eyebrow">⛏️ The Mole · ItsDrDan</p><h1>Holy Moley!</h1><p class="lede">Moles, molar mass, and formulas, one step at a time.</p><div class="chapter-chip" id="chapterChip"></div></div></div></section>
  <div class="howto-row"><ol class="howto" aria-label="How to play"><li><i>1</i><span>Pick your class</span></li><li><i>2</i><span>Pick Learn or Practice</span></li><li><i>3</i><span>Follow the <b>blue bar</b></span></li></ol><div id="tourSlot"></div></div>
  <div class="mode-switch" id="viewTabs" role="tablist" aria-label="Study mode">
-  <button type="button" role="tab" data-view="learn"><span class="ms-ico" aria-hidden="true">🧭</span><span><b>Learn Trail</b><small>New to this? Watch an example, then solve one step by step.</small></span></button>
+  <button type="button" role="tab" data-view="learn"><span class="ms-ico" aria-hidden="true">🥾</span><span><b>Learn Trail</b><small>New to this? Watch an example, then solve one step by step.</small></span></button>
   <button type="button" role="tab" data-view="practice"><span class="ms-ico" aria-hidden="true">🎯</span><span><b>Practice Quests</b><small>Ready? Solve problems on your own and earn XP.</small></span></button>
  </div>
  <section id="learnView" aria-label="Learn Trail stops"><h2 class="pick-head" id="courseNote"></h2><div class="picker" id="trail"></div><p class="swipe-hint">Swipe for more stops →</p></section>
@@ -304,7 +304,7 @@ function qbWhy(item,picked,ctx){try{return window.QBWhy?(QBWhy.reason(item,picke
    <div class="answer" id="answerRow"><input id="answer" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your final answer" placeholder="Enter your answer"><span class="unit" id="unit"></span><button type="button" class="primary" id="check">Check answer</button></div>
    <div class="choice-box hidden" id="choiceBox"></div>
    <div class="feedback" id="feedback" role="status" aria-live="polite" tabindex="-1"></div>
-   <div class="actions"><button type="button" class="btn" id="hint"><span aria-hidden="true">💡</span>Hint</button><button type="button" class="btn" id="solutionBtn"><span aria-hidden="true">🧭</span>Solution</button><button type="button" class="btn" id="videosBtn"><span aria-hidden="true">🎬</span>Videos</button></div>
+   <div class="actions"><button type="button" class="btn" id="hint"><span aria-hidden="true">💡</span>Hint</button><button type="button" class="btn" id="solutionBtn"><span aria-hidden="true">🔑</span>Solution</button><button type="button" class="btn" id="videosBtn"><span aria-hidden="true">🎬</span>Videos</button></div>
    <div class="detail" id="hintBox"></div><div class="detail" id="solution"></div>
    <div class="next-row"><button type="button" class="link-btn" id="skipQ" hidden>Skip this one → new question</button><button type="button" id="bottomNext" class="btn primary big-next" hidden>Next question →</button></div>
    <p class="note-small">Scientific notation: type <b>3.45E22</b> or <b>3.45*10^22</b>. Formulas: type <b>C6H12O6</b>. Atomic masses and Avogadro’s number (6.0221 × 10²³) come from the Yellow Sheet.</p>
@@ -1143,7 +1143,7 @@ byId('reference').onclick=()=>byId('referenceDialog').showModal();byId('closeRef
   ['#trail','The stops on the trail. Start at <b>Stop 1</b> and go in order. Each stop: <b>Watch</b> an example, <b>Try with help</b>, then <b>On your own</b> for double points.'],
   ['#modeGrid','Pick a quest. Each quest is one kind of problem. <b>Skill Check Prep</b>, above them, gives you 10 questions and then a study plan.'],
   ['#coach','The <b>blue bar</b> always says what to do next. Stuck? Read it first.'],
-  ['#play .actions','<b>💡 Hint</b> gives a clue. <b>🧭 Solution</b> shows the worked answer. <b>🎬 Videos</b> opens a lesson from Dr. Dan.'],
+  ['#play .actions','<b>💡 Hint</b> gives a clue. <b>🔑 Solution</b> shows the worked answer. <b>🎬 Videos</b> opens a lesson from Dr. Dan.'],
   ['#mmSection','⚖️ <b>Mole Machine</b>: pick a substance, slide the mass, and watch the moles and particles change.'],
   ['#reference','📘 <b>Yellow Sheet</b>: the periodic table, conversions, and constants. Atomic masses come from here.']];
  if(window.ddTour)ddTour.init({id:'moles',button:'#tourSlot',isNew:()=>!['3A','1A'].some(k=>PALL[k]&&(PALL[k].xp||PALL[k].attempts)),auto:()=>!dopen,steps:()=>TOUR.filter(([q])=>{const e=document.querySelector(q);return e&&e.getClientRects().length})});
