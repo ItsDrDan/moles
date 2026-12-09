@@ -67,7 +67,7 @@ for (const course of ['3A', '1A']) {
   G('state').course = course;
   for (let r = 0; r < N; r++) {
     for (const l of G('LEVELS')) { if (typeof l.gen !== 'function') continue; try { take(l.gen(), course + ' stop ' + l.id); } catch (e) { ok(false, course + ' stop ' + l.id + ' threw ' + e.message); } }
-    for (const m of ['road', 'sense', 'health', 'molar', 'percent', 'formula', 'solution', 'mixed']) { G('state').mode = m; try { take(G('practiceQuestion')(), course + ' quest ' + m); } catch (e) { ok(false, course + ' quest ' + m + ' threw ' + e.message); } }
+    for (const m of ['road', 'sense', 'health', 'molar', 'percent', 'formula', 'solution', 'lab', 'mixed']) { G('state').mode = m; try { take(G('practiceQuestion')(), course + ' quest ' + m); } catch (e) { ok(false, course + ' quest ' + m + ' threw ' + e.message); } }
   }
 }
 for (const l of G('LEVELS')) if (l.idea) test(l.idea, mT(l.idea), 'level idea');

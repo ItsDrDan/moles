@@ -40,4 +40,7 @@ run([
  ['',[[shown('learnView'),'plain URL opens the Learn Trail'],["state.course==='3A'",'default course 3A'],["byId('mmSection').open===false",'Mole Machine stays closed']]],
  ['?open=molemachine',[...mm,[shown('learnView'),'start screen underneath is unchanged'],["state.course==='3A'",'course 3A']]],
  ['?course=1A&open=molemachine',[...mm,["state.course==='1A'",'course 1A kept']]],
+ ['?open=beads',[[shown('labCard'),'Lab Bench card is showing'],["lab.on==='beads'&&!!document.querySelector('#labMount_beads iframe')",'Fresnocitium bench is mounted'],["getComputedStyle(byId('play')).display==='none'",'question panel is hidden under the bench'],[inView('#labCard'),'bench is scrolled into view'],["(()=>{document.querySelector('#trail [data-level]').click();return byId('labCard').hidden&&getComputedStyle(byId('play')).display!=='none';})()",'picking a trail stop leaves the bench']]],
+ ['?mode=salt',[[shown('labCard'),'Salt bench card is showing'],["lab.on==='salt'&&!!document.querySelector('#labMount_salt iframe')",'Salt Solution Density bench is mounted'],["(()=>{byId('viewTabs').querySelector('[data-view=practice]').click();return byId('labCard').hidden&&state.view==='practice';})()",'switching to Practice Quests leaves the bench']]],
+ ['?mode=lab',[[shown('practiceView'),'opens Practice Quests'],["state.mode==='lab'&&/^Lab practical/.test(state.q.mode)",'Lab Practical quest question is showing']]],
 ]);
