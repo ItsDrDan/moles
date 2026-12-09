@@ -256,6 +256,8 @@ dialog{border:0;border-radius:18px;box-shadow:0 24px 80px #14173855;padding:0;wi
 .answer input{min-width:0}
 @media(max-width:680px){.chapter-chip a{margin-left:0}.feature-card{padding:12px}.fc-go{display:none}}
 /* Lab Bench (lab practical stations, games/brand/labbench.v1.js) */
+#benchFold .fold-body{padding:0 16px 14px}#benchFold .lab-benches{margin:0;padding:0;border:0;background:none}
+.dd-path>li{flex:1 1 0}
 .lab-benches{margin:-4px 0 16px;padding:12px;border:1.5px solid #cfe0f2;border-radius:var(--r-lg);background:#f6fbff}.lab-head{margin:0 2px 10px;font-size:.95rem;color:var(--ink)}.lab-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:620px){.lab-btns{grid-template-columns:1fr}}
 .lab-btns .lab-pick{display:flex;align-items:flex-start;gap:10px;text-align:left;width:100%;min-height:56px;padding:10px 12px;border-radius:var(--r-md);border:1.5px solid #cfe0f2;background:#fff;color:var(--ink);font:inherit;cursor:pointer}.lab-pick b{display:block;font-size:.98rem;line-height:1.3}.lab-pick small{display:block;color:var(--muted);font-size:.84rem;line-height:1.35;margin-top:2px}.lab-pick .lab-ico{font-size:1.5rem;line-height:1}.lab-pick.active{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
 .lab-card{margin-bottom:18px;padding:22px}@media(max-width:680px){.lab-card{padding:14px;border-radius:16px}}.lab-card[hidden],.lab-mount[hidden]{display:none!important}body.lab-on #play{display:none!important}.lab-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}.lab-top h2{margin:0;font-size:1.2rem}.lab-count{font-size:.82rem;font-weight:700;color:var(--mint-ink);background:var(--mint);border:1px solid var(--mint-line);border-radius:999px;padding:2px 10px}.lab-say{margin:8px 0 0;font-size:.95rem}.lab-foot{display:flex;justify-content:flex-start;margin-top:4px}.lab-foot .dd-btn-quiet{min-height:44px}
@@ -288,13 +290,13 @@ function qbWhy(item,picked,ctx){try{return window.QBWhy?(QBWhy.reason(item,picke
 
 <div class="wrap">
  <section class="intro"><div class="intro-title"><img class="intro-mascot" src="assets/mascot/digger-idle.webp" alt="Digger, the Holy Moley mascot: a smiling mole in a miner’s helmet" width="96" height="96"><div><p class="eyebrow" id="eyebrow">⛏️ The Mole · ItsDrDan</p><h1>Holy Moley!</h1><p class="lede">Moles, molar mass, and formulas, one step at a time.</p><div class="chapter-chip" id="chapterChip"></div></div></div></section>
- <ol class="dd-steps" aria-label="How to play"><li><i>1</i><span>Pick your class</span></li><li><i>2</i><span>Pick <b>Learn</b> or <b>Practice</b></span></li><li><i>3</i><span>Follow the <b>blue bar</b></span></li></ol>
+ <ol class="dd-steps dd-path" aria-label="Your path"><li><i>1</i><span><b>Learn Trail</b> first</span></li><li><i>2</i><span>Then <b>Practice</b></span></li><li><i>3</i><span><b>Lab Bench</b> before lab</span></li></ol>
  <div class="dd-help"><div id="tourSlot"></div><details class="dd-tips"><summary>More tips</summary><ul><li>The <b>blue bar</b> always says what to do next.</li><li><b>Learn Trail</b>: start at Stop 1 and go in order. Each stop is Watch → Try with help → On your own.</li><li><b>💡 Hint</b> gives a clue. <b>👀 Show answer</b> shows the worked answer, but that problem earns less XP.</li><li><b>Skip ↻</b> gives you a different problem. <b>Skill Check Prep</b> gives you 10 questions and then a study plan.</li><li>Type powers of ten as <b>3.45E22</b> or <b>3.45*10^22</b>, and formulas as <b>C6H12O6</b>. Atomic masses come from the 📘 <b>Yellow Sheet</b>.</li></ul></details></div>
  <div class="mode-switch" id="viewTabs" role="tablist" aria-label="Study mode">
-  <button type="button" role="tab" data-view="learn"><span class="ms-ico" aria-hidden="true">🥾</span><span><b>Learn Trail</b><small>New to this? Watch an example, then solve one step by step.</small></span></button>
-  <button type="button" role="tab" data-view="practice"><span class="ms-ico" aria-hidden="true">🎯</span><span><b>Practice Quests</b><small>Ready? Solve problems on your own and earn XP.</small></span></button>
+  <button type="button" role="tab" data-view="learn"><span class="ms-ico" aria-hidden="true">🥾</span><span><b>Learn Trail<span class="dd-start" id="startHere">Start here</span></b><small>Learn one idea at a time: watch an example, then solve one step by step.</small></span></button>
+  <button type="button" role="tab" data-view="practice"><span class="ms-ico" aria-hidden="true">🎯</span><span><b>Practice Quests</b><small>After the trail: problems on your own, for XP.</small></span></button>
  </div>
- <section id="learnView" aria-label="Learn Trail stops"><h2 class="pick-head" id="courseNote"></h2><div class="picker" id="trail"></div><p class="swipe-hint">Swipe for more stops →</p><div class="lab-benches" id="labBenches" role="group" aria-label="Lab Bench stations from the lab practical"><p class="lab-head">🧪 <b>Lab Bench</b>: the same hands-on stations as on the CHEM 3A lab practical. Try them before lab day.</p><div class="lab-btns"><button type="button" class="dd-btn-soft lab-pick" data-bench="beads" aria-pressed="false"><span class="lab-ico" aria-hidden="true">⚖️</span><span><b>Lab Bench: Fresnocitium Atomic Mass</b><small>Exp 2a · where the atomic masses on the Yellow Sheet come from</small></span></button><button type="button" class="dd-btn-soft lab-pick" data-bench="salt" aria-pressed="false"><span class="lab-ico" aria-hidden="true">🧂</span><span><b>Lab Bench: Salt Solution Density</b><small>Exp 9a · density, then molarity from a standard curve</small></span></button></div></div></section>
+ <section id="learnView" aria-label="Learn Trail stops"><h2 class="pick-head" id="courseNote"></h2><div class="picker" id="trail"></div><p class="swipe-hint">Swipe for more stops →</p></section>
  <section id="practiceView" aria-label="Practice quests" hidden><div class="featured" id="featured"></div><div class="divider"><span>or practice one topic</span></div><nav class="picker" id="modeGrid" aria-label="Choose a practice quest"></nav><p class="swipe-hint">Swipe for more quests →</p><div class="step-chips" id="stepChips" hidden></div></section>
 
  <section class="panel lab-card" id="labCard" aria-labelledby="labTitle" hidden><div class="lab-top"><h2 id="labTitle">🧪 Lab Bench</h2><span class="lab-count" id="labCount"></span></div><p class="lab-say" id="labSay"></p><div id="labMount_beads" class="lab-mount" hidden></div><div id="labMount_salt" class="lab-mount" hidden></div><div class="lab-foot"><button type="button" class="dd-btn-quiet" id="labBack">← Back to the Learn Trail</button></div></section>
@@ -322,6 +324,7 @@ function qbWhy(item,picked,ctx){try{return window.QBWhy?(QBWhy.reason(item,picke
  <p class="note-small">This game collects anonymous practice stats (no names or student IDs) to help plan new lessons.<br><span class="dd-credit" style="display:inline-block;margin-top:6px"><strong>Game design and chemistry by ItsDrDan.</strong><br>I used AI (Claude by Anthropic) to help write the code, the way I hope you'll use it: as a tool, while checking every answer and understanding the chemistry and math behind it.</span></p>
 </main>
 
+ <details class="panel section" id="benchFold"><summary><span>🧪 Lab Bench (before lab day)<small>Two real stations from the CHEM 3A lab practical. Try them before lab.</small></span></summary><div class="fold-body"><div class="lab-benches" id="labBenches" role="group" aria-label="Lab Bench stations from the lab practical"><div class="lab-btns"><button type="button" class="dd-btn-soft lab-pick" data-bench="beads" aria-pressed="false"><span class="lab-ico" aria-hidden="true">⚖️</span><span><b>Lab Bench: Fresnocitium Atomic Mass</b><small>Exp 2a · where the atomic masses on the Yellow Sheet come from</small></span></button><button type="button" class="dd-btn-soft lab-pick" data-bench="salt" aria-pressed="false"><span class="lab-ico" aria-hidden="true">🧂</span><span><b>Lab Bench: Salt Solution Density</b><small>Exp 9a · density, then molarity from a standard curve</small></span></button></div></div></div></details>
  <details class="panel section" id="mmSection"><summary><span>⚖️ Mole Machine<small>Pick a substance, slide the mass, and watch moles and particles change.</small></span></summary>
   <div class="mm-body" id="mmBody">
    <div class="mm-subs" id="mmSubs" role="group" aria-label="Choose a substance"></div>
@@ -1215,7 +1218,7 @@ const LAB_BENCH={beads:{title:'Fresnocitium Atomic Mass',say:'This is the same h
 const lab={on:null,loaded:{},runs:{}};try{lab.runs=JSON.parse(localStorage.getItem('moles.labRuns')||'{}')||{};}catch(e){}
 function labCount(id){const n=lab.runs[id]||0;byId('labCount').textContent=n?n+' finished':'New';}
 function exitLab(){if(!lab.on)return;lab.on=null;document.body.classList.remove('lab-on');byId('labCard').hidden=true;byId('labBenches').querySelectorAll('[data-bench]').forEach(b=>{b.classList.remove('active');b.setAttribute('aria-pressed','false');});}
-function enterLab(id){const b=LAB_BENCH[id];if(!b)return;if(state.view!=='learn')setView('learn');lab.on=id;document.body.classList.add('lab-on');
+function enterLab(id){const b=LAB_BENCH[id];if(!b)return;byId('benchFold').open=true;if(state.view!=='learn')setView('learn');lab.on=id;document.body.classList.add('lab-on');
  byId('labBenches').querySelectorAll('[data-bench]').forEach(x=>{const on=x.dataset.bench===id;x.classList.toggle('active',on);x.setAttribute('aria-pressed',String(on));});
  byId('labCard').hidden=false;byId('labTitle').textContent='🧪 Lab Bench: '+b.title;byId('labSay').innerHTML=b.say;Object.keys(LAB_BENCH).forEach(k=>{byId('labMount_'+k).hidden=k!==id;});labCount(id);
  const el=byId('labMount_'+id);
@@ -1245,17 +1248,19 @@ byId('labBack').onclick=()=>{exitLab();ensurePlayVisible();};
     ?open=molemachine deep link (Demo Library); 🧭 Tour replays it. Steps are picked when the tour starts, so only the parts on screen
     count (Learn shows the trail, Practice shows the quests). */
  const TOUR=[
-  ['#course','Pick your class first: <b>CHEM 3A</b> or <b>CHEM 1A</b>. It sets which problems you get.'],
-  ['#viewTabs','<b>Learn Trail</b> teaches one idea at a time. <b>Practice Quests</b> are problems on your own for XP. New? Start with Learn Trail.'],
-  ['#trail','The stops on the trail. Start at <b>Stop 1</b> and go in order. Each stop: <b>Watch</b> an example, <b>Try with help</b>, then <b>On your own</b> for double points. Under the stops, <b>Lab Bench</b> opens two hands-on stations from the lab practical.'],
-  ['#labBenches','🧪 <b>Lab Bench</b>: the same hands-on stations as on the <b>CHEM 3A lab practical</b>. <b>Fresnocitium Atomic Mass</b> (Exp 2a) shows where the atomic masses on the Yellow Sheet come from. <b>Salt Solution Density</b> (Exp 9a) finds a molarity from a standard curve. Practice them now so lab day feels familiar.'],
+  ['#course','First, pick your class: <b>CHEM 3A</b> or <b>CHEM 1A</b>. It sets which problems you get.'],
+  ['#viewTabs','There are two ways to study. <b>Learn Trail</b> (start here) teaches one idea at a time. <b>Practice Quests</b> come after: problems on your own, for XP.'],
+  ['#trail','The <b>Learn Trail</b> is a row of stops, one idea each. Start at <b>Stop 1</b> and go in order. Swipe to see the rest. A stop fills up as you master it.'],
+  ['#trailSteps','Every stop has the same 3 steps. <b>1 Watch</b>: read a solved example, no typing. <b>2 Try with help</b>: solve one small step at a time. <b>3 On your own</b>: the whole problem, double points.'],
   ['#modeGrid','Pick a quest. Each quest is one kind of problem. <b>Lab Practical</b> has written questions from the lab practical (Exp 2a beads, Exp 9a solutions). <b>Skill Check Prep</b>, above them, gives you 10 questions and then a study plan.'],
   ['#coach','The <b>blue bar</b> always says what to do next. Stuck? Read it first.'],
-  ['#play .actions','<b>💡 Hint</b> gives a clue. <b>👀 Show answer</b> shows the worked answer, but that problem earns less XP. <b>🎬 Videos</b> opens a lesson from Dr. Dan. After a right answer, <b>Next question →</b> shows up right under the explanation.'],
-  ['#next','Want a different problem? Tap <b>Skip ↻</b>.'],
-  ['.dd-tips','<b>More tips</b> has the rest of the how-to: typing powers of ten and formulas, XP, and Skill Check Prep.'],
-  ['#mmSection','⚖️ <b>Mole Machine</b>: pick a substance, slide the mass, and watch the moles and particles change.'],
-  ['#reference','📘 <b>Yellow Sheet</b>: the periodic table, conversions, and constants. Atomic masses come from here.']];
+  ['#play .actions','Stuck on a problem? <b>💡 Hint</b> gives a clue. <b>👀 Show answer</b> shows the worked answer (less XP). <b>🎬 Videos</b> opens a lesson from Dr. Dan. After a right answer, <b>Next question →</b> shows up under the explanation.'],
+  ['#next','<b>Skip ↻</b> gives you a different problem.'],
+  ['#benchFold','Extras, for when you want them. 🧪 <b>Lab Bench</b> has two real stations from the <b>CHEM 3A lab practical</b>: <b>Fresnocitium Atomic Mass</b> (Exp 2a) and <b>Salt Solution Density</b> (Exp 9a). Try them before lab day.'],
+  ['#mmSection','⚖️ <b>Mole Machine</b> is free play, no score: pick a substance, slide the mass, and watch the moles and particles change.'],
+  ['#reference','📘 <b>Yellow Sheet</b>: the periodic table, conversions, and constants. Atomic masses come from here.'],
+  ['.dd-tips','<b>More tips</b> has the small how-to, like typing powers of ten and formulas.']];
+ if(['3A','1A'].some(k=>PALL[k]&&(PALL[k].xp||PALL[k].attempts)))byId('startHere').remove(); /* "Start here" only for a new student */
  if(window.ddTour)ddTour.init({id:'moles',button:'#tourSlot',isNew:()=>!['3A','1A'].some(k=>PALL[k]&&(PALL[k].xp||PALL[k].attempts)),auto:()=>!dopen&&!dbench&&dmode!=='lab',steps:()=>TOUR.filter(([q])=>{const e=document.querySelector(q);return e&&e.getClientRects().length})});
 })();
 
