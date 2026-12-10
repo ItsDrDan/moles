@@ -269,7 +269,7 @@ dialog{border:0;border-radius:18px;box-shadow:0 24px 80px #14173855;padding:0;wi
 <script src="https://itsdrdan.github.io/games/brand/mathfmt.v1.js"></script><!-- shared OpenStax-style equations (display only) -->
 <script src="https://itsdrdan.github.io/games/brand/icons.js" defer></script>
 <script src="https://itsdrdan.github.io/games/brand/embed.js" defer></script>
-<script src="https://itsdrdan.github.io/games/brand/party.v1.js" defer></script><script src="https://itsdrdan.github.io/games/brand/labbench.v1.js" defer></script><!-- shared lab practical benches (never edited; a change is a new version) -->
+<script src="https://itsdrdan.github.io/games/brand/party.v1.js" defer></script><script src="https://itsdrdan.github.io/games/brand/methods.v1.js" defer></script><!-- shared "How we solve it in class" method cards --><script src="https://itsdrdan.github.io/games/brand/labbench.v1.js" defer></script><!-- shared lab practical benches (never edited; a change is a new version) -->
 <style>/* sweep 2026-11-05: keep the top bar inside a 375px phone screen */@media(max-width:400px){.tb{gap:5px;padding:0 8px}.seg button{padding:6px 8px}.tb-streak{padding:5px 7px}.tb-btn{padding:6px 9px}.tb-brand img{width:34px;height:34px}}</style>
 <script src="https://itsdrdan.github.io/questionbank/whys.js" defer></script>
 <script>
@@ -1079,11 +1079,16 @@ function checkChoice(key){const q=state.q;countAttempt(q);byId('choiceBox').quer
 
 /* ===================== Hints and solutions ===================== */
 function hint(){digMood('thinking');const q=state.q,i=Math.min(state.hintIndex,q.hints.length-1);q.usedHelp=true;byId('hintBox').className='detail show';byId('hintBox').innerHTML='<h3>Hint '+(i+1)+' of '+q.hints.length+'</h3>'+mT(escape(q.hints[i]).replace(/\b([A-Z][a-z]?\d*(?:[A-Z][a-z]?\d*)*)\b/g,s=>/\d/.test(s)?fhtml(s):s));state.hintIndex=Math.min(i+1,q.hints.length-1);}
+/* "How we solve it in class" card (shared games/brand/methods.v1.js), picked from the question's topic. Shown only in the worked solution. Hydrates, combustion analysis and ppm (CHEM 1A only) have no class card. */
+const METHOD_OF={molarMass:'mole.molarMass',counting:'mole.count',gmol:'mole.gmol',mmol:'mole.gmol',avogadro:'mole.particles',chain:'mole.roadMap',density:'mole.roadMap',ratio:'mole.subscript',formulaChain:'mole.subscript',diatomic:'mole.subscript',percentMass:'mole.subscript',percent:'mole.percent',empirical:'mole.empirical',empiricalPct:'mole.empirical',molecular:'mole.molecular',sense:'mole.sense',molarity:'mole.molarity',makeSolution:'mole.molarity',dilution:'mole.dilution'};
+function methodId(q){if(!q)return '';if(/^Lab practical/.test(q.mode||''))return q.topic==='dilution'?'mole.dilution':q.topic==='molarity'&&/dissolved/.test(q.prompt||'')?'mole.molarity':'';if(q.topic==='massPercent')return q.mode==='Mass percent'?'mole.massPercent':'';if(/^empirical/.test(q.topic)&&q.empData&&q.empData.mult>2)return '';/* the class card teaches only .5 → × 2 */return METHOD_OF[q.topic]||'';}
+function methodCard(q){const id=methodId(q);return id&&window.ddMethod?ddMethod.html(id):'';}
 function solution(){const q=state.q;q.usedHelp=true;if(!q.attempted&&!q.firstSlip)q.firstSlip='revealed';q.solutionShown=true;let html='<h3>Worked solution</h3>';
  if(q.guide&&q.guide.length)html+='<ol class="sol-steps">'+q.guide.map(s=>'<li><b>'+escape(s.title)+':</b> '+mD(s.explain)+'</li>').join('')+'</ol>';
  if(q.steps&&q.steps.length)html+='<div class="stepnote">All together:</div><div class="solution-chain">'+(MATH?mEq(amount(q.given)+q.steps.map(f=>' × '+factHTML(f)).join('')+' = '+escape(fmt(q.answer,q.sf||4))+' '+unitHTML(q.unit)):amount(q.given)+q.steps.map(f=>' <b>×</b> '+factHTML(f)).join('')+' <b>=</b> '+escape(fmt(q.answer,q.sf||4))+' '+unitHTML(q.unit))+'</div>';
  if(q.sf&&q.steps&&q.steps.length){const lim=[['the given value',q.given.sf||3],...q.steps.filter(f=>f.sf!==Infinity).map(f=>[f.name.toLowerCase()+' ('+(f.name==='Avogadro’s number'?NA_TEXT:f.name==='Molar mass'?(f.top.text!=='1'?f.top.text:f.bot.text):f.top.text)+')',f.sf])];html+='<div class="stepnote">Sig figs: '+lim.map(([t,s])=>escape(t)+' has '+s).join('; ')+'. Exact numbers (subscripts, 1000 mg = 1 g, “1 mol”) don’t count. Keep the fewest: <b>'+q.sf+'</b>.</div>';}
  if(q.solutionExtra)html+='<div class="stepnote">'+mD(q.solutionExtra)+'</div>';
+ html+=methodCard(q);
  html+='<div class="stepnote final-line">'+mT(finalText(q))+'</div><div class="stepnote">Viewing the solution still earns a little XP. Try the next one on your own for full points!</div>';
  byId('solution').className='detail show';byId('solution').innerHTML=html;}
 
@@ -1254,7 +1259,7 @@ byId('labBack').onclick=()=>{exitLab();ensurePlayVisible();};
   ['#trailSteps','Every stop has the same 3 steps. <b>1 Watch</b>: read a solved example, no typing. <b>2 Try with help</b>: solve one small step at a time. <b>3 On your own</b>: the whole problem, double points.'],
   ['#modeGrid','Pick a quest. Each quest is one kind of problem. <b>Lab Practical</b> has written questions from the lab practical (Exp 2a beads, Exp 9a solutions). <b>Skill Check Prep</b>, above them, gives you 10 questions and then a study plan.'],
   ['#coach','The <b>blue bar</b> always says what to do next. Stuck? Read it first.'],
-  ['#play .actions','Stuck on a problem? <b>💡 Hint</b> gives a clue. <b>👀 Show answer</b> shows the worked answer (less XP). <b>🎬 Videos</b> opens a lesson from Dr. Dan. After a right answer, <b>Next question →</b> shows up under the explanation.'],
+  ['#play .actions','Stuck on a problem? <b>💡 Hint</b> gives a clue. <b>👀 Show answer</b> shows the worked answer (less XP). Under it, <b>📋 How we solve it in class</b> lists the steps the way Dr. Dan does them in class. <b>🎬 Videos</b> opens a lesson from Dr. Dan. After a right answer, <b>Next question →</b> shows up under the explanation.'],
   ['#next','<b>Skip ↻</b> gives you a different problem.'],
   ['#benchFold','Extras, for when you want them. 🧪 <b>Lab Bench</b> has two real stations from the <b>CHEM 3A lab practical</b>: <b>Fresnocitium Atomic Mass</b> (Exp 2a) and <b>Salt Solution Density</b> (Exp 9a). Try them before lab day.'],
   ['#mmSection','⚖️ <b>Mole Machine</b> is free play, no score: pick a substance, slide the mass, and watch the moles and particles change.'],
