@@ -514,7 +514,7 @@ function percentQ(course,nice){const c=cmp(pick(['H2O','CO2','NH3','CH4','C6H12O
  return {c,el,mode:'Percent composition',kind:'numeric',prompt:'What is the <b>percent by mass</b> of '+(ELEMENT_NAMES[el]||el)+' ('+fhtml(el)+') in '+fhtml(c.f)+' ('+escape(c.name)+')?',answer:pct,unit:'% '+el,sf,guide,topic:'percent',equationHTML:compoundHeader(c),
   hints:['Percent = (mass of the element in 1 mol ÷ molar mass) × 100%.','Mass of the element in 1 mol = subscript × atomic mass.'],finalExplain:'Percent '+el+' = <b>'+escape(fmt(pct,sf))+'%</b> (rounded to '+sf+' significant figures)'};}
 /* Grams of an element in a sample: a 3-step road (g X → mol X → mol E → g E). */
-function elementMassQ(course,nice){const q=makeConversion(course,3,{from:'g',to:'gE',nice});q.mode='Mass of an element';q.topic='percentMass';if(Object.keys(q.c.comp).length>1)q.hints.push('Another way (percent composition): find the mass percent of '+plainF(q.el)+' in '+plainF(q.c.f)+', then use it as a conversion term, % g '+plainF(q.el)+' per 100 g '+plainF(q.c.f)+'. Same answer.');return q;}
+function elementMassQ(course,nice){const q=makeConversion(course,3,{from:'g',to:'gE',nice});q.mode='Mass of an element';q.topic='percentMass';if(Object.keys(q.c.comp).length>1)q.hints.push('Another way (percent composition): find the mass percent of '+plainF(q.el)+' in '+plainF(q.c.f)+', then use it as a conversion term: (that percent) g '+plainF(q.el)+' per 100 g '+plainF(q.c.f)+'. Same answer.');return q;}
 function reverseElementQ(){const q=makeConversion('1A',3,{from:'gE',to:'g'});q.mode='Mass of an element';q.topic='percentMass';return q;}
 
 /* ---------- formula input ---------- */
